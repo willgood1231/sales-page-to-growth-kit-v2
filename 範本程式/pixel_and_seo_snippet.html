@@ -1,0 +1,141 @@
+<!-- ============================================================
+  通用版範本：SEO、分享卡、Meta Pixel、事件、結構化資料、表單
+  把「YOUR_...」與中文提示換成你自己的內容，再貼進網頁。
+============================================================ -->
+
+<!-- 1. 貼入 <head>：SEO 與 FB/LINE 分享卡 -->
+<title>你的品牌｜核心產品或服務｜地區</title>
+<meta name="description" content="一到兩句話：你賣什麼、給誰、有什麼好處（約 80 字內）。" />
+<meta name="keywords" content="品牌名稱,核心產品,地區關鍵字" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://YOUR_PROJECT.pages.dev/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="zh_TW" />
+<meta property="og:title" content="你的產品標題｜核心亮點" />
+<meta property="og:description" content="一句話說明為什麼客人該點進來。" />
+<!-- 必須是完整 https 網址；改完要重新部署 -->
+<meta property="og:image" content="https://YOUR_PROJECT.pages.dev/assets/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- 2. 貼入 <head> 結束前：Meta Pixel 基礎碼（把 YOUR_PIXEL_ID 換成你的數字編號） -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1" /></noscript>
+
+<!-- 3. 結構化資料（JSON-LD）：三選一貼進 <head>，其餘刪掉。只填真實資料，沒有的欄位整行刪除。 -->
+
+<!-- 3-A 線上課程 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "課程名稱",
+  "description": "課程簡介",
+  "provider": { "@type": "Organization", "name": "你的品牌或講師名稱", "sameAs": "https://YOUR_PROJECT.pages.dev/" }
+}
+</script>
+
+<!-- 3-B 實體服務（在地商家） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "店名或公司名",
+  "description": "服務簡介",
+  "url": "https://YOUR_PROJECT.pages.dev/",
+  "telephone": "+886-XX-XXXXXXX",
+  "address": { "@type": "PostalAddress", "addressCountry": "TW", "addressLocality": "城市／區", "streetAddress": "路段與門牌" }
+}
+</script>
+
+<!-- 3-C 網購商品（價格請用真實售價；沒有真實評價就不要加 aggregateRating） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "商品名稱",
+  "image": "https://YOUR_PROJECT.pages.dev/assets/product.jpg",
+  "description": "商品簡介",
+  "offers": { "@type": "Offer", "priceCurrency": "TWD", "price": "0", "availability": "https://schema.org/InStock", "url": "https://YOUR_PROJECT.pages.dev/" }
+}
+</script>
+
+<!-- 4. 貼入你的 JavaScript：追蹤事件 -->
+<script>
+  function trackMetaEvent(eventName, params) {
+    if (typeof window.fbq === 'function') {
+      params ? window.fbq('track', eventName, params) : window.fbq('track', eventName);
+    }
+  }
+
+  // 每個訪客只觸發一次的 ViewContent（例如看影片、滑到價格區）
+  let viewed = false;
+  function trackViewOnce(name) {
+    if (viewed) return;
+    viewed = true;
+    trackMetaEvent('ViewContent', { content_name: name });
+  }
+
+  // (A) 看介紹影片或滑到核心區：  trackViewOnce('核心介紹');
+  // (B) 點電話或 LINE：           trackMetaEvent('Contact', { content_name: '電話或LINE' });
+  // (C) 表單送出「成功」後：       trackMetaEvent('Lead', { content_name: '表單送出成功' });
+
+  // 只有類型 C 且有站內結帳時才需要：
+  // trackMetaEvent('AddToCart',        { content_name: '商品名', value: 0, currency: 'TWD' });
+  // trackMetaEvent('InitiateCheckout', { value: 0, currency: 'TWD' });
+  // trackMetaEvent('Purchase',         { value: 實際金額, currency: 'TWD' });
+</script>
+
+<!-- 5. 表單範例（貼進 <body>）。注意那個隱藏的 website 欄位：真人看不到，機器人會填。 -->
+<form id="leadForm" novalidate>
+  <input name="name" placeholder="姓名" required />
+  <input name="phone" type="tel" placeholder="電話" />
+  <input name="email" type="email" placeholder="Email" />
+  <input name="interest" placeholder="想了解的項目（課程班別／服務項目／商品與數量）" />
+  <input name="timeSlot" placeholder="方便聯繫時段" />
+  <textarea name="note" placeholder="備註"></textarea>
+  <!-- 陷阱欄位：不要刪、不要顯示 -->
+  <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+         style="position:absolute;left:-9999px;opacity:0;height:0;width:0" />
+  <p class="privacy">資料僅用於聯繫與回覆您的詢問。</p>
+  <button type="submit">送出</button>
+</form>
+
+<script>
+  document.getElementById('leadForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    const payload = Object.fromEntries(new FormData(f).entries());
+    payload.project = '你的專案名稱';
+    payload.sourceUrl = location.href;
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        trackMetaEvent('Lead', { content_name: '表單送出成功' }); // 成功後才觸發
+        alert('已收到，我們會盡快與您聯繫。');
+        f.reset();
+      } else {
+        alert('送出失敗，請稍後再試或直接來電。');
+      }
+    } catch (e) {
+      alert('網路異常，請稍後再試或直接來電。');
+    }
+  });
+</script>
